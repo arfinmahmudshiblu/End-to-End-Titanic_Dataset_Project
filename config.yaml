@@ -1,4 +1,4 @@
-data_path: data/Titanic-Dataset.csv
+data_path: Titanic-Dataset.csv
 target: Survived
 test_size: 0.2
 random_state: 42
