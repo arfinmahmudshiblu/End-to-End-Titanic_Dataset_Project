@@ -1,57 +1,48 @@
 # End-to-End Titanic Survival Prediction Project
 
-Complete ML pipeline using `Titanic-Dataset.csv`: feature engineering, model comparison & training, evaluation with plots, FastAPI inference server, and Docker containerization.
+A modular machine learning project that predicts whether a Titanic passenger survived, from data preparation and model training to a Flask web app deployed with Docker.
 
-## Project Structure
+## Dataset
 
-- `Titanic-Dataset.csv` — Raw dataset
-- `model.py` — Feature engineering (`FamilySize`, `IsAlone`, `HasCabin`, `Title`), preprocessing pipeline, and model factory
-- `train.py` — 5-fold stratified CV comparison (`logistic_regression`, `random_forest`, `gradient_boosting`), trains best model, saves `artifacts/`
-- `evaluate.py` — Computes metrics (Accuracy, Precision, Recall, F1, ROC-AUC), confusion matrix, classification report, and saves plots
-- `app.py` — FastAPI server (`/health`, `/predict`, `/predict/batch`, `/docs`)
-- `requirements.txt` — Python dependencies
-- `Dockerfile` & `.dockerignore` — Container setup
+The Titanic dataset contains 891 passenger records with features such as ticket class, sex, age, siblings/spouses, parents/children, fare and port of embarkation. Place the dataset at `data/Titanic-Dataset.csv`.
 
-## Quickstart (Local)
+## Approach
+
+- Feature engineering: passenger Title, FamilySize, IsAlone and log-transformed Fare.
+- Preprocessing: median imputation and scaling for numeric features; most-frequent imputation and one-hot encoding for categorical features.
+- Models compared with 5-fold cross-validation: Logistic Regression, Random Forest and XGBoost.
+- The best model is saved to `artifacts/model.pkl` and evaluated with accuracy, precision, recall, F1, ROC-AUC and a confusion matrix.
+
+## Project structure
+
+- `config.yaml` - paths and training settings
+- `dataset.py` - data loading and feature engineering
+- `model.py` - preprocessing pipelines and candidate models
+- `train.py` - cross-validated model comparison and training
+- `evaluate.py` - test-set evaluation
+- `app.py` - Flask prediction web app
+- `requirements.txt` - Python dependencies
+- `Dockerfile` - container image definition
+- `data/Titanic-Dataset.csv` - dataset
+
+## How to run
 
 ```bash
-# Install dependencies
 pip install -r requirements.txt
-
-# Train best model
 python train.py
-
-# Evaluate and generate plots
 python evaluate.py
 python app.py
-
-# Start API server
-uvicorn app:app --reload
 ```
 
-Open Swagger UI at: http://127.0.0.1:8000/docs
+Then open http://localhost:5000 in your browser.
 
-## Run with Docker
+## Docker
 
 ```bash
-docker build -t titanic-ml-api .
-docker run -p 8000:8000 titanic-ml-api
+docker build -t titanic-app .
+docker run -p 5000:5000 titanic-app
 ```
 
-## Example Prediction Request
+## Deployment
 
-```bash
-curl -X POST "http://127.0.0.1:8000/predict" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "Pclass": 1,
-    "Name": "Cumings, Mrs. John Bradley (Florence Briggs Thayer)",
-    "Sex": "female",
-    "Age": 38,
-    "SibSp": 1,
-    "Parch": 0,
-    "Fare": 71.28,
-    "Cabin": "C85",
-    "Embarked": "C"
-  }'
-```
+Deploy as a Docker Web Service (for example on Render's free plan) from this repository. The app reads the port from the `PORT` environment variable. Train the model first so that `artifacts/model.pkl` is available to the deployed app.
