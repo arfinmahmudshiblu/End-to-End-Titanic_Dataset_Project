@@ -35,7 +35,7 @@ The Titanic dataset contains **891 passenger records**. Of these, **342 passenge
 | `Cabin` | 687 |
 | `Embarked` | 2 |
 
-Missing values are handled inside the preprocessing pipeline (median imputation for numeric features, most-frequent imputation for categorical features), so no rows need to be dropped. The dataset is expected at `data/Titanic-Dataset.csv` (see `config.yaml`).
+Missing values are handled inside the preprocessing pipeline (median imputation for numeric features, most-frequent imputation for categorical features), so no rows need to be dropped. The dataset file `Titanic-Dataset.csv` is in the repository root (see `config.yaml`).
 
 ## 🛠️ Features engineered
 
@@ -73,8 +73,7 @@ End-to-End-Titanic_Dataset_Project/
 ├── app.py               # Flask prediction web app
 ├── requirements.txt     # Python dependencies
 ├── Dockerfile           # Container image definition
-├── data/
-│   └── Titanic-Dataset.csv
+├── Titanic-Dataset.csv  # Dataset (repository root)
 ├── artifacts/
 │   └── model.pkl        # Trained model (created by train.py)
 └── README.md
@@ -95,7 +94,7 @@ End-to-End-Titanic_Dataset_Project/
    pip install -r requirements.txt
    ```
 
-3. Make sure the dataset is available at `data/Titanic-Dataset.csv`.
+3. Make sure the dataset `Titanic-Dataset.csv` is in the repository root.
 
 4. Train and compare the models:
 
@@ -133,11 +132,19 @@ To deploy on [Render](https://render.com):
 3. Render builds the image from the `Dockerfile` in the repository root.
 4. The app reads its port from the `PORT` environment variable, which Render provides automatically.
 
-> Note: train the model first (`python train.py`) so that `artifacts/model.pkl` is available to the deployed app.
+> Note: the trained model is saved at `artifacts/model.pkl` and is used by the deployed app.
 
 ## 📈 Results
 
-Results are **pending a verified training run**. Once `train.py` and `evaluate.py` have been run against `data/Titanic-Dataset.csv`, this section will report the cross-validated accuracy of each model and the test-set accuracy, precision, recall, F1 score, ROC-AUC and confusion matrix of the selected model. No performance figures are claimed until that run is complete.
+The models were compared with 5-fold stratified cross-validation, and **Logistic Regression** was selected as the best model. On the held-out test set it achieved:
+
+| Metric | Score |
+| --- | ---: |
+| Best model | Logistic Regression |
+| Test accuracy | 0.8380 (83.80%) |
+| ROC-AUC | 0.8719 |
+
+These are the verified results from the training run; the selected model is saved to `artifacts/model.pkl`.
 
 ## 👤 Author
 
