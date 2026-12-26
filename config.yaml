@@ -1,0 +1,75 @@
+# Central configuration for the End-to-End Titanic Survival Prediction project
+
+project:
+  name: end-to-end-titanic-ml
+  version: "1.0.0"
+
+data:
+  csv_path: Titanic-Dataset.csv
+  target_column: Survived
+  test_size: 0.2
+  random_state: 42
+  raw_feature_columns:
+    - Pclass
+    - Name
+    - Sex
+    - Age
+    - SibSp
+    - Parch
+    - Ticket
+    - Fare
+    - Cabin
+    - Embarked
+  numeric_features:
+    - Pclass
+    - Age
+    - SibSp
+    - Parch
+    - Fare
+    - FamilySize
+    - IsAlone
+    - HasCabin
+  categorical_features:
+    - Sex
+    - Embarked
+    - Title
+
+training:
+  cv_folds: 5
+  scoring:
+    - accuracy
+    - f1
+    - roc_auc
+  selection_metric: roc_auc
+  candidate_models:
+    - logistic_regression
+    - random_forest
+    - gradient_boosting
+  model_params:
+    logistic_regression:
+      max_iter: 1000
+    random_forest:
+      n_estimators: 300
+      max_depth: 8
+      min_samples_split: 5
+      min_samples_leaf: 2
+      n_jobs: -1
+    gradient_boosting:
+      n_estimators: 150
+      learning_rate: 0.05
+      max_depth: 3
+
+artifacts:
+  dir: artifacts
+  model_file: model.joblib
+  metadata_file: metadata.json
+  test_data_file: test_data.csv
+  evaluation_metrics_file: evaluation_metrics.json
+  confusion_matrix_plot: confusion_matrix.png
+  roc_curve_plot: roc_curve.png
+
+api:
+  title: Titanic Survival Prediction API
+  version: "1.0.0"
+  host: "0.0.0.0"
+  port: 8000

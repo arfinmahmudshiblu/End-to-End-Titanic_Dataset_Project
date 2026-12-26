@@ -1,0 +1,43 @@
+{
+  "model_name": "gradient_boosting",
+  "trained_at_utc": "2026-12-26T16:07:08.626222+00:00",
+  "data_path": "Titanic-Dataset.csv",
+  "train_samples": 712,
+  "test_samples": 179,
+  "test_size": 0.2,
+  "random_state": 42,
+  "feature_columns": [
+    "Pclass",
+    "Name",
+    "Sex",
+    "Age",
+    "SibSp",
+    "Parch",
+    "Ticket",
+    "Fare",
+    "Cabin",
+    "Embarked"
+  ],
+  "cv_results": {
+    "logistic_regression": {
+      "cv_accuracy": 0.8259,
+      "cv_f1": 0.7728,
+      "cv_roc_auc": 0.8716
+    },
+    "random_forest": {
+      "cv_accuracy": 0.8217,
+      "cv_f1": 0.7515,
+      "cv_roc_auc": 0.8847
+    },
+    "gradient_boosting": {
+      "cv_accuracy": 0.8245,
+      "cv_f1": 0.758,
+      "cv_roc_auc": 0.8955
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.8156,
+    "f1": 0.7481,
+    "roc_auc": 0.8511
+  }
+}

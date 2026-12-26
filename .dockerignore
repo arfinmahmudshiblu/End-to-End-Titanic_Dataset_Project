@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.env
+.git/
+.gitignore
+artifacts/
+*.log
+.DS_Store
+Dockerfi le
